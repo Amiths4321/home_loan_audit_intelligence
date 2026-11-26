@@ -1,0 +1,170 @@
+﻿from pathlib import Path
+from datetime import datetime
+
+import pandas as pd
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+)
+
+
+REPORT_DIR = Path("reports")
+FINDINGS_FILE = REPORT_DIR / "audit_findings.csv"
+VALIDATION_FILE = Path("data/processed/validation_errors.csv")
+RECON_FILE = Path(
+    "data/processed/reconciliation/document_reconciliation.csv"
+)
+
+
+def safe_read(path):
+    if path.exists():
+        try:
+            return pd.read_csv(path)
+        except pd.errors.EmptyDataError:
+            return pd.DataFrame()
+    return pd.DataFrame()
+
+
+def generate_report():
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+    findings = safe_read(FINDINGS_FILE)
+    validation = safe_read(VALIDATION_FILE)
+    reconciliation = safe_read(RECON_FILE)
+
+    output = REPORT_DIR / "home_loan_audit_summary.pdf"
+
+    doc = SimpleDocTemplate(
+        str(output),
+        pagesize=A4,
+        rightMargin=15 * mm,
+        leftMargin=15 * mm,
+        topMargin=15 * mm,
+        bottomMargin=15 * mm,
+    )
+
+    styles = getSampleStyleSheet()
+    story = []
+
+    story.append(Paragraph(
+        "Home Loan Audit Intelligence - Summary Report",
+        styles["Title"]
+    ))
+    story.append(Spacer(1, 5 * mm))
+    story.append(Paragraph(
+        f"Generated: {datetime.now().strftime('%d-%b-%Y %H:%M')}",
+        styles["Normal"]
+    ))
+    story.append(Spacer(1, 7 * mm))
+
+    story.append(Paragraph("1. Audit Overview", styles["Heading2"]))
+
+    critical = 0
+    high = 0
+    medium = 0
+
+    if not findings.empty and "severity" in findings.columns:
+        severities = findings["severity"].astype(str).str.upper()
+        critical = int((severities == "CRITICAL").sum())
+        high = int((severities == "HIGH").sum())
+        medium = int((severities == "MEDIUM").sum())
+
+    overview = [
+        ["Metric", "Count"],
+        ["Total audit findings", str(len(findings))],
+        ["Critical findings", str(critical)],
+        ["High findings", str(high)],
+        ["Medium findings", str(medium)],
+        ["Validation exceptions", str(len(validation))],
+        ["Document reconciliation records", str(len(reconciliation))],
+    ]
+
+    table = Table(overview, colWidths=[100 * mm, 45 * mm])
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#243B53")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 6),
+    ]))
+    story.append(table)
+    story.append(Spacer(1, 8 * mm))
+
+    story.append(Paragraph("2. Audit Findings", styles["Heading2"]))
+
+    if findings.empty:
+        story.append(Paragraph(
+            "No audit findings file was available or no findings were recorded.",
+            styles["Normal"]
+        ))
+    else:
+        display_columns = [
+            col for col in [
+                "loan_id", "rule_id", "category",
+                "severity", "description", "finding"
+            ]
+            if col in findings.columns
+        ]
+
+        if display_columns:
+            subset = findings[display_columns].head(30).fillna("")
+            data = [display_columns]
+            data.extend(subset.astype(str).values.tolist())
+
+            findings_table = Table(
+                data,
+                repeatRows=1,
+                colWidths=[None] * len(display_columns),
+            )
+            findings_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#243B53")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("GRID", (0, 0), (-1, -1), 0.3, colors.grey),
+                ("FONTSIZE", (0, 0), (-1, -1), 7),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("PADDING", (0, 0), (-1, -1), 4),
+            ]))
+            story.append(findings_table)
+
+            if len(findings) > 30:
+                story.append(Paragraph(
+                    "Only the first 30 findings are displayed here. "
+                    "Refer to the CSV export for the full population.",
+                    styles["Italic"]
+                ))
+
+    story.append(Spacer(1, 8 * mm))
+    story.append(Paragraph(
+        "3. Validation and Document Exceptions",
+        styles["Heading2"]
+    ))
+
+    story.append(Paragraph(
+        f"Data validation exceptions: {len(validation)}",
+        styles["Normal"]
+    ))
+    story.append(Paragraph(
+        f"Document reconciliation records: {len(reconciliation)}",
+        styles["Normal"]
+    ))
+
+    story.append(Spacer(1, 8 * mm))
+    story.append(Paragraph("4. Important Limitations", styles["Heading2"]))
+    story.append(Paragraph(
+        "This report is generated by a prototype. Rule thresholds and "
+        "document extraction patterns require validation and approval "
+        "against the bank's current internal policies and applicable "
+        "regulatory requirements. OCR output and extracted fields are "
+        "not independently verified. Automated exceptions are not "
+        "confirmed audit findings until reviewed by an authorized auditor.",
+        styles["Normal"]
+    ))
+
+    doc.build(story)
+    print(f"PDF report generated: {output}")
+
+
+if __name__ == "__main__":
+    generate_report()

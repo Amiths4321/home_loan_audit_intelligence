@@ -1,0 +1,536 @@
+{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "HeronIDP Enterprise Audit Platform",
+                 "description":  "Controlled home-loan audit and document intelligence platform",
+                 "version":  "0.4.0"
+             },
+    "paths":  {
+                  "/api/v1/findings/{finding_id}/responses":  {
+                                                                  "post":  {
+                                                                               "tags":  [
+                                                                                            "Finding Workflow"
+                                                                                        ],
+                                                                               "summary":  "Submit Finding Response",
+                                                                               "operationId":  "submit_finding_response_api_v1_findings__finding_id__responses_post",
+                                                                               "security":  [
+                                                                                                {
+                                                                                                    "HTTPBearer":  [
+
+                                                                                                                   ]
+                                                                                                }
+                                                                                            ],
+                                                                               "parameters":  [
+                                                                                                  {
+                                                                                                      "name":  "finding_id",
+                                                                                                      "in":  "path",
+                                                                                                      "required":  true,
+                                                                                                      "schema":  {
+                                                                                                                     "type":  "string",
+                                                                                                                     "title":  "Finding Id"
+                                                                                                                 }
+                                                                                                  }
+                                                                                              ],
+                                                                               "requestBody":  {
+                                                                                                   "required":  true,
+                                                                                                   "content":  {
+                                                                                                                   "application/json":  {
+                                                                                                                                            "schema":  {
+                                                                                                                                                           "$ref":  "#/components/schemas/MakerResponseBody"
+                                                                                                                                                       }
+                                                                                                                                        }
+                                                                                                               }
+                                                                                               },
+                                                                               "responses":  {
+                                                                                                 "201":  {
+                                                                                                             "description":  "Successful Response",
+                                                                                                             "content":  {
+                                                                                                                             "application/json":  {
+                                                                                                                                                      "schema":  {
+
+                                                                                                                                                                 }
+                                                                                                                                                  }
+                                                                                                                         }
+                                                                                                         },
+                                                                                                 "422":  {
+                                                                                                             "description":  "Validation Error",
+                                                                                                             "content":  {
+                                                                                                                             "application/json":  {
+                                                                                                                                                      "schema":  {
+                                                                                                                                                                     "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                                 }
+                                                                                                                                                  }
+                                                                                                                         }
+                                                                                                         }
+                                                                                             }
+                                                                           }
+                                                              },
+                  "/api/v1/findings/{finding_id}/review":  {
+                                                               "post":  {
+                                                                            "tags":  [
+                                                                                         "Finding Workflow"
+                                                                                     ],
+                                                                            "summary":  "Review Finding",
+                                                                            "operationId":  "review_finding_api_v1_findings__finding_id__review_post",
+                                                                            "security":  [
+                                                                                             {
+                                                                                                 "HTTPBearer":  [
+
+                                                                                                                ]
+                                                                                             }
+                                                                                         ],
+                                                                            "parameters":  [
+                                                                                               {
+                                                                                                   "name":  "finding_id",
+                                                                                                   "in":  "path",
+                                                                                                   "required":  true,
+                                                                                                   "schema":  {
+                                                                                                                  "type":  "string",
+                                                                                                                  "title":  "Finding Id"
+                                                                                                              }
+                                                                                               }
+                                                                                           ],
+                                                                            "requestBody":  {
+                                                                                                "required":  true,
+                                                                                                "content":  {
+                                                                                                                "application/json":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/CheckerDecisionBody"
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                            }
+                                                                                            },
+                                                                            "responses":  {
+                                                                                              "200":  {
+                                                                                                          "description":  "Successful Response",
+                                                                                                          "content":  {
+                                                                                                                          "application/json":  {
+                                                                                                                                                   "schema":  {
+
+                                                                                                                                                              }
+                                                                                                                                               }
+                                                                                                                      }
+                                                                                                      },
+                                                                                              "422":  {
+                                                                                                          "description":  "Validation Error",
+                                                                                                          "content":  {
+                                                                                                                          "application/json":  {
+                                                                                                                                                   "schema":  {
+                                                                                                                                                                  "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                              }
+                                                                                                                                               }
+                                                                                                                      }
+                                                                                                      }
+                                                                                          }
+                                                                        }
+                                                           },
+                  "/api/v1/findings/{finding_id}/history":  {
+                                                                "get":  {
+                                                                            "tags":  [
+                                                                                         "Finding Workflow"
+                                                                                     ],
+                                                                            "summary":  "Get Finding History",
+                                                                            "operationId":  "get_finding_history_api_v1_findings__finding_id__history_get",
+                                                                            "security":  [
+                                                                                             {
+                                                                                                 "HTTPBearer":  [
+
+                                                                                                                ]
+                                                                                             }
+                                                                                         ],
+                                                                            "parameters":  [
+                                                                                               {
+                                                                                                   "name":  "finding_id",
+                                                                                                   "in":  "path",
+                                                                                                   "required":  true,
+                                                                                                   "schema":  {
+                                                                                                                  "type":  "string",
+                                                                                                                  "title":  "Finding Id"
+                                                                                                              }
+                                                                                               }
+                                                                                           ],
+                                                                            "responses":  {
+                                                                                              "200":  {
+                                                                                                          "description":  "Successful Response",
+                                                                                                          "content":  {
+                                                                                                                          "application/json":  {
+                                                                                                                                                   "schema":  {
+
+                                                                                                                                                              }
+                                                                                                                                               }
+                                                                                                                      }
+                                                                                                      },
+                                                                                              "422":  {
+                                                                                                          "description":  "Validation Error",
+                                                                                                          "content":  {
+                                                                                                                          "application/json":  {
+                                                                                                                                                   "schema":  {
+                                                                                                                                                                  "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                              }
+                                                                                                                                               }
+                                                                                                                      }
+                                                                                                      }
+                                                                                          }
+                                                                        }
+                                                            },
+                  "/health":  {
+                                  "get":  {
+                                              "tags":  [
+                                                           "System"
+                                                       ],
+                                              "summary":  "Health Check",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/ready":  {
+                                 "get":  {
+                                             "tags":  [
+                                                          "System"
+                                                      ],
+                                             "summary":  "Readiness Check",
+                                             "operationId":  "readiness_check_ready_get",
+                                             "responses":  {
+                                                               "200":  {
+                                                                           "description":  "Successful Response",
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       }
+                                                           }
+                                         }
+                             },
+                  "/api/v1/me":  {
+                                     "get":  {
+                                                 "tags":  [
+                                                              "Identity"
+                                                          ],
+                                                 "summary":  "Who Am I",
+                                                 "operationId":  "who_am_i_api_v1_me_get",
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  "Successful Response",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           }
+                                                               },
+                                                 "security":  [
+                                                                  {
+                                                                      "HTTPBearer":  [
+
+                                                                                     ]
+                                                                  }
+                                                              ]
+                                             }
+                                 },
+                  "/api/v1/loans":  {
+                                        "get":  {
+                                                    "tags":  [
+                                                                 "Loans"
+                                                             ],
+                                                    "summary":  "Get Loans",
+                                                    "operationId":  "get_loans_api_v1_loans_get",
+                                                    "security":  [
+                                                                     {
+                                                                         "HTTPBearer":  [
+
+                                                                                        ]
+                                                                     }
+                                                                 ],
+                                                    "parameters":  [
+                                                                       {
+                                                                           "name":  "limit",
+                                                                           "in":  "query",
+                                                                           "required":  false,
+                                                                           "schema":  {
+                                                                                          "type":  "integer",
+                                                                                          "maximum":  500,
+                                                                                          "minimum":  1,
+                                                                                          "default":  100,
+                                                                                          "title":  "Limit"
+                                                                                      }
+                                                                       },
+                                                                       {
+                                                                           "name":  "offset",
+                                                                           "in":  "query",
+                                                                           "required":  false,
+                                                                           "schema":  {
+                                                                                          "type":  "integer",
+                                                                                          "minimum":  0,
+                                                                                          "default":  0,
+                                                                                          "title":  "Offset"
+                                                                                      }
+                                                                       }
+                                                                   ],
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "Successful Response",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              },
+                                                                      "422":  {
+                                                                                  "description":  "Validation Error",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                }
+                                    },
+                  "/api/v1/loans/{loan_id}":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "Loans"
+                                                                       ],
+                                                              "summary":  "Get Loan",
+                                                              "operationId":  "get_loan_api_v1_loans__loan_id__get",
+                                                              "security":  [
+                                                                               {
+                                                                                   "HTTPBearer":  [
+
+                                                                                                  ]
+                                                                               }
+                                                                           ],
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "loan_id",
+                                                                                     "in":  "path",
+                                                                                     "required":  true,
+                                                                                     "schema":  {
+                                                                                                    "type":  "string",
+                                                                                                    "title":  "Loan Id"
+                                                                                                }
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "Successful Response",
+                                                                                            "content":  {
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+
+                                                                                                                                                }
+                                                                                                                                 }
+                                                                                                        }
+                                                                                        },
+                                                                                "422":  {
+                                                                                            "description":  "Validation Error",
+                                                                                            "content":  {
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+                                                                                                                                                    "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                }
+                                                                                                                                 }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          }
+                                              },
+                  "/api/v1/loans/{loan_id}/documents":  {
+                                                            "post":  {
+                                                                         "tags":  [
+                                                                                      "Documents"
+                                                                                  ],
+                                                                         "summary":  "Upload Loan Document",
+                                                                         "description":  "Upload a document into quarantine after permission and loan-scope checks.",
+                                                                         "operationId":  "upload_loan_document_api_v1_loans__loan_id__documents_post",
+                                                                         "security":  [
+                                                                                          {
+                                                                                              "HTTPBearer":  [
+
+                                                                                                             ]
+                                                                                          }
+                                                                                      ],
+                                                                         "parameters":  [
+                                                                                            {
+                                                                                                "name":  "loan_id",
+                                                                                                "in":  "path",
+                                                                                                "required":  true,
+                                                                                                "schema":  {
+                                                                                                               "type":  "string",
+                                                                                                               "title":  "Loan Id"
+                                                                                                           }
+                                                                                            }
+                                                                                        ],
+                                                                         "requestBody":  {
+                                                                                             "required":  true,
+                                                                                             "content":  {
+                                                                                                             "multipart/form-data":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/Body_upload_loan_document_api_v1_loans__loan_id__documents_post"
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                         }
+                                                                                         },
+                                                                         "responses":  {
+                                                                                           "201":  {
+                                                                                                       "description":  "Successful Response",
+                                                                                                       "content":  {
+                                                                                                                       "application/json":  {
+                                                                                                                                                "schema":  {
+
+                                                                                                                                                           }
+                                                                                                                                            }
+                                                                                                                   }
+                                                                                                   },
+                                                                                           "422":  {
+                                                                                                       "description":  "Validation Error",
+                                                                                                       "content":  {
+                                                                                                                       "application/json":  {
+                                                                                                                                                "schema":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                           }
+                                                                                                                                            }
+                                                                                                                   }
+                                                                                                   }
+                                                                                       }
+                                                                     }
+                                                        }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "Body_upload_loan_document_api_v1_loans__loan_id__documents_post":  {
+                                                                                                               "properties":  {
+                                                                                                                                  "file":  {
+                                                                                                                                               "type":  "string",
+                                                                                                                                               "contentMediaType":  "application/octet-stream",
+                                                                                                                                               "title":  "File"
+                                                                                                                                           }
+                                                                                                                              },
+                                                                                                               "type":  "object",
+                                                                                                               "required":  [
+                                                                                                                                "file"
+                                                                                                                            ],
+                                                                                                               "title":  "Body_upload_loan_document_api_v1_loans__loan_id__documents_post"
+                                                                                                           },
+                                       "CheckerDecisionBody":  {
+                                                                   "properties":  {
+                                                                                      "decision":  {
+                                                                                                       "type":  "string",
+                                                                                                       "enum":  [
+                                                                                                                    "RETURN",
+                                                                                                                    "CLOSE",
+                                                                                                                    "REOPEN"
+                                                                                                                ],
+                                                                                                       "title":  "Decision"
+                                                                                                   },
+                                                                                      "remarks":  {
+                                                                                                      "type":  "string",
+                                                                                                      "maxLength":  5000,
+                                                                                                      "minLength":  1,
+                                                                                                      "title":  "Remarks"
+                                                                                                  }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "required":  [
+                                                                                    "decision",
+                                                                                    "remarks"
+                                                                                ],
+                                                                   "title":  "CheckerDecisionBody"
+                                                               },
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "MakerResponseBody":  {
+                                                                 "properties":  {
+                                                                                    "response":  {
+                                                                                                     "type":  "string",
+                                                                                                     "maxLength":  10000,
+                                                                                                     "minLength":  1,
+                                                                                                     "title":  "Response"
+                                                                                                 }
+                                                                                },
+                                                                 "type":  "object",
+                                                                 "required":  [
+                                                                                  "response"
+                                                                              ],
+                                                                 "title":  "MakerResponseBody"
+                                                             },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           },
+                                                                                  "input":  {
+                                                                                                "title":  "Input"
+                                                                                            },
+                                                                                  "ctx":  {
+                                                                                              "type":  "object",
+                                                                                              "title":  "Context"
+                                                                                          }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   },
+                       "securitySchemes":  {
+                                               "HTTPBearer":  {
+                                                                  "type":  "http",
+                                                                  "scheme":  "bearer"
+                                                              }
+                                           }
+                   }
+}

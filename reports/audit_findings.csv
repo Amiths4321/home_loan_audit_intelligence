@@ -1,0 +1,20 @@
+loan_id,branch_id,rule_id,category,observation,severity
+HL002,MUM001,PRE-005,Disbursement,Disbursement approval pending,HIGH
+HL002,MUM001,PRE-007,Financial,FOIR is 70.59%; review against applicable bank policy,HIGH
+HL002,MUM001,PRE-009,Property,LTV is 83.33%; review against applicable policy,HIGH
+HL003,PUN001,PRE-002,Property,Legal verification not approved,HIGH
+HL003,PUN001,PRE-007,Financial,FOIR is 80.00%; review against applicable bank policy,HIGH
+HL003,PUN001,PRE-009,Property,LTV is 90.00%; review against applicable policy,HIGH
+HL003,PUN001,POST-001,Disbursement,"Disbursement exceeds sanction by Rs. 300,000.00",CRITICAL
+HL003,PUN001,POST-002,Repayment,"Overdue amount Rs. 25,000.00",MEDIUM
+HL003,PUN001,POST-004,Delinquency,Loan has 35 days past due,MEDIUM
+HL004,DEL001,PRE-001,KYC,KYC verification incomplete,HIGH
+HL005,BLR001,PRE-003,Property,Property valuation approval missing,HIGH
+HL005,BLR001,PRE-007,Financial,FOIR is 62.50%; review against applicable bank policy,HIGH
+HL005,BLR001,PRE-009,Property,LTV is 85.71%; review against applicable policy,HIGH
+HL005,BLR001,POST-002,Repayment,"Overdue amount Rs. 60,000.00",MEDIUM
+HL005,BLR001,POST-003,Delinquency,DPD is 95; review applicable IRACP classification,CRITICAL
+HL007,PUN001,PRE-007,Financial,FOIR is 90.00%; review against applicable bank policy,HIGH
+HL008,DEL001,PRE-009,Property,LTV is 84.62%; review against applicable policy,HIGH
+HL008,DEL001,POST-002,Repayment,"Overdue amount Rs. 10,000.00",MEDIUM
+HL008,DEL001,POST-004,Delinquency,Loan has 15 days past due,MEDIUM

@@ -1,0 +1,11 @@
+Add the following entry inside the existing `pages` dictionary in dashboard/main.py.
+Do not replace your current navigation or other page entries.
+
+    "Reports & Search": [
+        st.Page("reports.py", title="Reports & Search", icon="📊"),
+        st.Page("mis_dashboard.py", title="Audit MIS Dashboard", icon="📈"),
+        st.Page("review_findings.py", title="Auditor Review", icon="📝"),
+    ],
+
+Your current dashboard/main.py already has a "Reports & Search" group. Add only
+the st.Page(...) line for mis_dashboard.py in that existing list.

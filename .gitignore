@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+config/*.env
+*.secret
+*.pem
+*.key
+
+# Local databases and data
+*.db
+*.sqlite
+*.sqlite3
+data/
+backups/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local Streamlit OIDC credentials
+.streamlit/secrets.toml
