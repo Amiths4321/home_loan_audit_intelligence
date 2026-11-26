@@ -44,6 +44,10 @@ if settings.cors_allowed_origins:
 
 ALLOWED_DOCUMENT_TYPES = {
     ".pdf": ("application/pdf", lambda b: b.startswith(b"%PDF-")),
+    ".zip": (
+        "application/zip",
+        lambda b: b.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")),
+    ),
     ".png": ("image/png", lambda b: b.startswith(b"\x89PNG\r\n\x1a\n")),
     ".jpg": ("image/jpeg", lambda b: b.startswith(b"\xff\xd8\xff")),
     ".jpeg": ("image/jpeg", lambda b: b.startswith(b"\xff\xd8\xff")),

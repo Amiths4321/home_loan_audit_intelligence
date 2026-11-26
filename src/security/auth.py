@@ -10,6 +10,9 @@ import json
 import re
 import time
 from functools import lru_cache
+import logging
+
+logger = logging.getLogger(__name__)
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -98,10 +101,53 @@ def _jwks_client(jwks_url: str) -> PyJWKClient:
 
 def decode_keycloak_access_token(token: str) -> Principal:
     settings = get_settings()
+
     if not settings.keycloak_issuer or not settings.keycloak_audience or not settings.keycloak_jwks_url:
         raise ValueError("Keycloak authentication is not configured")
+
     try:
-        signing_key = _jwks_client(settings.keycloak_jwks_url).get_signing_key_from_jwt(token)
+        # Keep your existing token validation code here
+        signing_key = _jwks_client(
+            settings.keycloak_jwks_url
+        ).get_signing_key_from_jwt(token)
+
+        claims = jwt.decode(
+            token,
+            signing_key.key,
+            algorithms=["RS256"],
+            issuer=settings.keycloak_issuer,
+            audience=settings.keycloak_audience,
+            leeway=settings.keycloak_clock_skew_seconds,
+        )
+
+        # Keep the rest of your existing claim validation
+        # and Principal construction here.
+
+    except Exception as exc:
+        print(
+            f"KEYCLOAK TOKEN ERROR: {type(exc).__name__}: {exc}",
+            flush=True,
+        )
+        logger.exception("Keycloak access token validation failed")
+        raise ValueError("Invalid Keycloak access token") from exc
+
+
+
+def decode_keycloak_access_token(token: str) -> Principal:
+    settings = get_settings()
+
+    if (
+        not settings.keycloak_issuer
+        or not settings.keycloak_audience
+        or not settings.keycloak_jwks_url
+    ):
+        raise ValueError("Keycloak authentication is not configured")
+
+    try:
+        signing_key = _jwks_client(
+            settings.keycloak_jwks_url
+        ).get_signing_key_from_jwt(token)
+
         claims = jwt.decode(
             token,
             signing_key.key,
@@ -118,18 +164,34 @@ def decode_keycloak_access_token(token: str) -> Principal:
                 "verify_aud": True,
             },
         )
+
         now = int(time.time())
         issued_at = int(claims["iat"])
         expires_at = int(claims["exp"])
+
         if issued_at > now + settings.keycloak_clock_skew_seconds:
             raise ValueError("Token issued in the future")
-        if expires_at <= issued_at or expires_at - issued_at > settings.keycloak_max_token_lifetime_seconds:
+
+        if (
+            expires_at <= issued_at
+            or expires_at - issued_at
+            > settings.keycloak_max_token_lifetime_seconds
+        ):
             raise ValueError("Token lifetime is invalid or exceeds policy")
 
         role_value = claims[settings.keycloak_role_claim]
         org_level_value = claims[settings.keycloak_org_level_claim]
         org_unit_id = claims[settings.keycloak_org_unit_claim]
-        if not all(isinstance(v, str) and v.strip() for v in (claims["sub"], role_value, org_level_value, org_unit_id)):
+
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (
+                claims["sub"],
+                role_value,
+                org_level_value,
+                org_unit_id,
+            )
+        ):
             raise ValueError("Required identity claims are invalid")
 
         return Principal(
@@ -138,20 +200,28 @@ def decode_keycloak_access_token(token: str) -> Principal:
             org_level=OrgLevel(org_level_value),
             org_unit_id=org_unit_id,
         )
-    except Exception as exc:
-        raise ValueError("Invalid Keycloak access token") from exc
 
+    except Exception as exc:
+        print(
+            f"KEYCLOAK TOKEN ERROR: {type(exc).__name__}: {exc}",
+            flush=True,
+        )
+        logger.exception("Keycloak access token validation failed")
+        raise ValueError("Invalid Keycloak access token") from exc
 
 def decode_access_token(token: str) -> Principal:
     settings = get_settings()
+
     if settings.environment == "production" and settings.auth_mode != "keycloak":
         raise ValueError("Production authentication must use Keycloak")
+
     if settings.auth_mode == "keycloak":
         return decode_keycloak_access_token(token)
+
     if settings.environment == "production":
         raise ValueError("Legacy token authentication is disabled in production")
-    return decode_legacy_access_token(token)
 
+    return decode_legacy_access_token(token)
 
 def get_current_principal(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
@@ -164,12 +234,14 @@ def get_current_principal(
         )
     try:
         return decode_access_token(credentials.credentials)
-    except ValueError:
+    except Exception as exc:
+        print(f"AUTH ERROR: {type(exc).__name__}: {exc}", flush=True)
+        logger.exception("JWT validation failed")
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
+            status_code=401,
             detail="Invalid or expired bearer token",
             headers={"WWW-Authenticate": "Bearer"},
-        )
+        ) from exc
 
 
 def require_role(*allowed_roles: UserRole):

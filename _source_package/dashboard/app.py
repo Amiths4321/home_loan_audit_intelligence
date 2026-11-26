@@ -24,7 +24,7 @@ page_header(
 
 uploaded_file = st.file_uploader(
     "Upload loan master data",
-    type=["csv", "xlsx", "xls"]
+    type=["csv", "xlsx", "xls","zip"]
 )
 
 if uploaded_file is None:
@@ -34,6 +34,8 @@ if uploaded_file is None:
 try:
     if uploaded_file.name.lower().endswith(".csv"):
         source_df = pd.read_csv(uploaded_file)
+    elif uploaded_file.name.lower().endswith(".zip"):
+        source_df = pd.read_csv(BytesIO(uploaded_file.read()))
     else:
         source_df = pd.read_excel(uploaded_file)
 except Exception as exc:
