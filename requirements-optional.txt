@@ -1,0 +1,3 @@
+# Optional features, not installed in the production image.
+# YOLO stamp/signature detection (needs YOLO_MODEL_PATH weights; pulls in PyTorch).
+ultralytics==8.4.219

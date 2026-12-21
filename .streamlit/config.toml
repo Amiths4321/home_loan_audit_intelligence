@@ -1,0 +1,46 @@
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#f5f8fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#102a43"
+font = "sans serif"
+headingFont = "sans serif"
+baseFontSize = 15
+baseFontWeight = 400
+metricValueFontSize = "2rem"
+metricValueFontWeight = 700
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+borderColor = "#d9e2ec"
+linkColor = "#0f766e"
+chartCategoricalColors = ["#0f766e", "#126782", "#d97706", "#b45309", "#7c3aed", "#dc2626", "#64748b"]
+dataframeHeaderBackgroundColor = "#16324f"
+dataframeHeaderTextColor = "#ffffff"
+dataframeBorderColor = "#d9e2ec"
+paddingTop = "1.25rem"
+paddingBottom = "2.5rem"
+
+[theme.sidebar]
+backgroundColor = "#102a43"
+secondaryBackgroundColor = "#163b5c"
+textColor = "#f0f4f8"
+primaryColor = "#5eead4"
+linkColor = "#99f6e4"
+borderColor = "#285477"
+codeBackgroundColor = "#163b5c"
+codeTextColor = "#f0f4f8"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+
+[server]
+enableXsrfProtection = true
+enableCORS = true
+headless = false
+
+[client]
+toolbarMode = "minimal"
+

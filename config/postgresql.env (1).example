@@ -1,0 +1,7 @@
+# Illustrative only. Inject actual values through approved secret management.
+# PostgreSQL 17 or 18 are suitable supported major versions; select the
+# bank-standard supported release and apply current minor updates.
+APP_ENV=production
+AUTH_MODE=keycloak
+DATABASE_URL=postgresql+psycopg://heronidp_runtime:REPLACE_FROM_SECRET_MANAGER@db-host:5432/heronidp
+# Do not store passwords in this file in production.

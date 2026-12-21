@@ -1,0 +1,4 @@
+-- Backup/restore commands are documented in README, not executed by this file.
+-- Run pg_dump / pg_restore from an approved secure host.
+-- Use encrypted storage, restrictive file permissions, retention policy,
+-- off-host copy, and periodic restore drills.

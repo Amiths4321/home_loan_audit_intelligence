@@ -1,0 +1,18 @@
+{
+	auto_https off
+}
+
+localhost {
+	tls certs/heronidp-local.pem certs/heronidp-local-key.pem
+	reverse_proxy 127.0.0.1:8503
+}
+
+keycloak.localhost {
+	tls certs/heronidp-local.pem certs/heronidp-local-key.pem
+	reverse_proxy 127.0.0.1:8081
+}
+
+api.localhost {
+	tls certs/heronidp-local.pem certs/heronidp-local-key.pem
+	reverse_proxy 127.0.0.1:8001
+}

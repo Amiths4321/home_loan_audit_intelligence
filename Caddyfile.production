@@ -1,0 +1,34 @@
+# Production edge. HERON_DOMAIN and the certificate files are supplied by the operator;
+# nothing here is a real domain or certificate. Certificates come from an approved CA and
+# are mounted read-only at /run/certs (fullchain.pem, privkey.pem) -- never baked into an image.
+{
+	auto_https off
+}
+
+http://{$HERON_DOMAIN} {
+	redir https://{$HERON_DOMAIN}{uri} permanent
+}
+
+https://{$HERON_DOMAIN} {
+	tls /run/certs/fullchain.pem /run/certs/privkey.pem
+
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API (JWT-protected) on the same host under /api and health under /health,/ready
+	@api path /api/* /health /ready
+	handle @api {
+		reverse_proxy heronidp-api:8001
+	}
+
+	# Streamlit UI (includes the websocket upgrade)
+	handle {
+		reverse_proxy heronidp-ui:8503
+	}
+}

@@ -1,0 +1,70 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+config/*.env
+secrets/
+*.secret
+*.pem
+*.key
+certs/
+.streamlit/secrets.toml
+
+# Source-control metadata and local agent instructions
+.git/
+.claude/
+.agents/
+.codex/
+
+# Confidential sample inputs, exports, backups, and runtime documents
+keycloak-recovery-backup/
+docs/
+reports/
+Misc/
+data/
+backups/
+logs/
+heron_storage_objects/
+dashboard/heronidp_case_files/
+dashboard/_archive/
+_source_package/
+tests/
+*.dump
+*.backup
+*.log
+*.pdf
+*.zip
+*.xlsx
+**/*.bak
+**/*.r2bak
+
+# Python and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+Repo_Developer/db_backups/
+Repo_Developer/logs/
+Repo_Developer/_to_delete/
+
+# Local secrets and legacy artifacts that must never enter the image
+.streamlit/secrets.toml*
+.env
+.env.*
+*.sqlite3
+*.sqlite
+*.db
+HERON*/
+HeronIDP*/
+heronidp_*/
+app_v3_themed_PRE_*.py
+Repo_Developer/
+Shared_Resources/
+To review/

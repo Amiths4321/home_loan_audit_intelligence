@@ -1,0 +1,260 @@
+# Required in your shell or a compose-level .env (NOT the app .env):
+#   POSTGRES_PASSWORD          PostgreSQL administrator (used only to initialise the database)
+#   HERON_MIGRATOR_PASSWORD    schema owner; used by migrations and backups only
+#   HERON_APP_PASSWORD         runtime role for API, worker and UI (no DDL, not a superuser)
+# Optional edge (TLS reverse proxy):  docker compose --profile edge up -d  with
+#   HERON_DOMAIN and HERON_TLS_DIR (directory holding fullchain.pem and privkey.pem)
+# The app .env is still loaded for Keycloak/secret settings; the service
+# hostnames below override any 127.0.0.1 values in it.
+x-app-env: &app-env
+  DATABASE_URL: postgresql+psycopg://heron_app:${HERON_APP_PASSWORD}@postgres:5432/heronidp
+  CLAMD_HOST: ${CLAMD_HOST:-}
+  LOGSTASH_HOST: ${LOGSTASH_HOST:-}
+  LOGSTASH_PORT: ${LOGSTASH_PORT:-5044}
+  CLAMD_PORT: ${CLAMD_PORT:-3310}
+  CELERY_BROKER_URL: redis://redis:6379/0
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  PKCE_REDIS_URL: redis://redis:6379/0
+  # Documents, case files and logs live on the persistent /data volume.
+  LOCAL_STORAGE_ROOT: /data/objects
+  DOCUMENT_STORAGE_PATH: /data/vault
+  HERON_DATA_DIR: /data/app
+  # Schema owner: the only service allowed to change the schema.
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: heronidp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: heronidp
+      HERON_MIGRATOR_PASSWORD: ${HERON_MIGRATOR_PASSWORD:?set HERON_MIGRATOR_PASSWORD}
+      HERON_APP_PASSWORD: ${HERON_APP_PASSWORD:?set HERON_APP_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./ops/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U heronidp -d heronidp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  heronidp-migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+psycopg://heron_migrator:${HERON_MIGRATOR_PASSWORD}@postgres:5432/heronidp
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  heronidp-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment: *app-env
+    command: ["python", "-m", "uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      heronidp-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - docstore:/data
+    restart: unless-stopped
+
+  heronidp-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment: *app-env
+    command: ["celery", "-A", "src.workers.celery_app", "worker", "--loglevel=INFO"]
+    depends_on:
+      heronidp-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    volumes:
+      - docstore:/data
+    restart: unless-stopped
+
+  heronidp-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      HERON_API_BASE: http://heronidp-api:8001
+    command: ["streamlit", "run", "app_v3_themed.py", "--server.port", "8503", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8503/_stcore/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      heronidp-api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8503:8503"
+    volumes:
+      - docstore:/data
+      # Keycloak client credentials; supplied by the operator, never baked into the image.
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
+    restart: unless-stopped
+
+  # One-shot backup + verification:  docker compose --profile ops run --rm heronidp-backup
+  # ---- Log pipeline (profile "elk"): docker compose --profile elk up -d, set LOGSTASH_HOST=logstash ----
+  elasticsearch:
+    profiles: ["elk"]
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-}
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    mem_limit: 2g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:$$ELASTIC_PASSWORD http://localhost:9200/_cluster/health | grep -qE 'green|yellow'"]
+      interval: 15s
+      retries: 20
+
+  heronidp-elk-setup:
+    profiles: ["elk"]
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+    entrypoint: ["sh", "/setup/elk-setup.sh"]
+    environment:
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-}
+      KIBANA_PASSWORD: ${KIBANA_PASSWORD:-}
+      LOGSTASH_WRITER_PASSWORD: ${LOGSTASH_WRITER_PASSWORD:-}
+      LOG_RETENTION_DAYS: ${LOG_RETENTION_DAYS:-90}
+    volumes:
+      - ./observability/elk-setup.sh:/setup/elk-setup.sh:ro
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    restart: "no"
+
+  logstash:
+    profiles: ["elk"]
+    image: docker.elastic.co/logstash/logstash:8.17.4
+    environment:
+      LOGSTASH_WRITER_PASSWORD: ${LOGSTASH_WRITER_PASSWORD:-}
+    volumes:
+      - ./observability/logstash/pipeline:/usr/share/logstash/pipeline:ro
+    depends_on:
+      heronidp-elk-setup:
+        condition: service_completed_successfully
+    mem_limit: 1g
+    restart: unless-stopped
+
+  kibana:
+    profiles: ["elk"]
+    image: docker.elastic.co/kibana/kibana:8.17.4
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_PASSWORD:-}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY:-}
+      XPACK_SECURITY_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY:-}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY:-}
+    ports:
+      - "127.0.0.1:${KIBANA_PORT:-5601}:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    mem_limit: 1g
+    restart: unless-stopped
+
+  clamav:
+    profiles: ["scan"]
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    volumes:
+      - clamdb:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+
+  heronidp-backup:
+    profiles: ["ops"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: root  # needs write access to the backup volume
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+psycopg://heron_migrator:${HERON_MIGRATOR_PASSWORD}@postgres:5432/heronidp
+      # The restore drill creates a throw-away database, so it needs the administrator.
+      RESTORE_CHECK_URL: postgresql+psycopg://heronidp:${POSTGRES_PASSWORD}@postgres:5432/heronidp
+    command: ["sh", "-c", "python scripts/db_backup.py --dir /backups && python scripts/db_restore_check.py \"$(ls -t /backups/heronidp_*.dump | head -1)\""]
+    volumes:
+      - dbbackups:/backups
+    depends_on:
+      heronidp-migrate:
+        condition: service_completed_successfully
+
+  heronidp-edge:
+    profiles: ["edge"]
+    image: caddy:2
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      HERON_DOMAIN: ${HERON_DOMAIN:-}   # required when the edge profile is used
+    volumes:
+      - ./Caddyfile.production:/etc/caddy/Caddyfile:ro
+      # Certificates issued by the approved CA; private key stays outside the repo and image.
+      - ${HERON_TLS_DIR:-./.tls-not-configured}:/run/certs:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      heronidp-api:
+        condition: service_healthy
+      heronidp-ui:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  es_data:
+  clamdb:
+  pgdata:
+  dbbackups:
+  docstore:

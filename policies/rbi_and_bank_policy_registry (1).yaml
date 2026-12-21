@@ -1,0 +1,13 @@
+# HeronIDP Controlled Audit Rule & Policy Registry
+# Note: Illustrative FOIR and LTV thresholds must be validated against RBI guidelines and bank-approved policies.
+policy_metadata:
+  version: "1.0.0-baseline"
+  effective_date: "2026-01-01"
+  approval_status: "DRAFT_FOR_VALIDATION"
+
+rules:
+  - rule_id: "KYC_ID_VERIFICATION"
+    description: "Verify borrower KYC document presence and OCR confidence threshold."
+    min_confidence: 0.85
+    fallback_on_missing: "UNABLE_TO_CHECK"
+    human_override_required: true

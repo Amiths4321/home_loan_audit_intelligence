@@ -1,0 +1,14 @@
+{
+  "name": "HomeLoadAudit",
+  "title": "Home Loan Audit Application",
+  "package": true,
+  "restrict": ["import os", "import sys"],
+  "obf_code": 2,
+  "obf_consts": true,
+  "wrap_mode": "app",
+  "advanced": {
+    "restrict_module": true,
+    "super_mode": true,
+    "disable_restrict_module": false
+  }
+}

@@ -1,0 +1,22 @@
+
+services:
+  heronidp-recovery-postgres:
+    image: postgres:16
+    container_name: heronidp-recovery-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: heronidp_recovery
+      POSTGRES_USER: recovery_admin
+      POSTGRES_PASSWORD: ${RECOVERY_DB_PASSWORD:?Set RECOVERY_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - heronidp_recovery_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recovery_admin -d heronidp_recovery"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  heronidp_recovery_data:
