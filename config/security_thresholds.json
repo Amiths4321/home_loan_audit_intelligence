@@ -1,0 +1,6 @@
+{
+  "_note": "Security alert thresholds for the demo. Set by the project owner in chat; not yet confirmed against the bank's security policy.",
+  "failed_login_threshold": 5,
+  "failed_login_window_minutes": 15,
+  "_set_by": "project owner (demo)"
+}

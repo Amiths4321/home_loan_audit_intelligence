@@ -1,0 +1,11 @@
+{
+  "_note": "Governance settings (Step 6). DPDP milestone dates are VERIFY until checked against the official Gazette. No model is approved for borrower data until its retention terms are approved here by a named person.",
+  "retention_days_audit_runs": 365,
+  "approved_models": {},
+  "dpdp_milestones": [
+    {"name": "Consent manager registration", "date": "2026-11-13", "status": "VERIFY",
+     "source_note": "Secondary sources only; Gazette not checked"},
+    {"name": "Core substantive obligations", "date": "2027-05-13", "status": "VERIFY",
+     "source_note": "Secondary sources only; Gazette not checked"}
+  ]
+}

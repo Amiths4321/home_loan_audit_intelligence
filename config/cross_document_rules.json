@@ -1,0 +1,66 @@
+{
+  "_comment": "Cross-document rules (DEMO configuration). Business owner must review every value before use. Scope: which document types each field is compared across. ignore_document_names: index files that are not loan documents (substring, case-insensitive). document_type_overrides: force a type by file-name substring where classification is wrong. severity_by_result: INFO / REVIEW / WARNING / CRITICAL per result. income_check: primary monthly salary comparison; tolerance is a DEMO default pending approval. required_documents: document types expected in every case (DEMO checklist pending approval).",
+  "version": "2026-12-22-demo-3",
+  "fields": {
+    "Borrower name": [
+      "Sanction Letter",
+      "Legal / Agreement"
+    ],
+    "Co-borrower name": [
+      "Sanction Letter",
+      "Legal / Agreement"
+    ],
+    "Loan amount": [
+      "Sanction Letter",
+      "Legal / Agreement"
+    ],
+    "Interest rate / ROI": [
+      "Sanction Letter",
+      "Legal / Agreement"
+    ],
+    "Loan tenure": [
+      "Sanction Letter",
+      "Legal / Agreement",
+      "Loan Application"
+    ],
+    "EMI": [
+      "Sanction Letter",
+      "Legal / Agreement",
+      "Repayment / Servicing",
+      "Loan Application"
+    ]
+  },
+  "ignore_document_names": [
+    "document_inventory"
+  ],
+  "document_type_overrides": {
+    "FOIR_and_Eligibility": "Credit / Underwriting",
+    "Repayment_Schedule": "Repayment / Servicing"
+  },
+  "severity_by_result": {
+    "Insufficient evidence": "Info",
+    "Consistent in available evidence": "Info",
+    "Potential mismatch": "Warning",
+    "Required document missing": "Warning",
+    "Field not extracted in document": "Review",
+    "Field not extracted": "Review",
+    "Incomplete evidence": "Review",
+    "Required document not identified": "Review"
+  },
+  "income_check": {
+    "field": "Primary monthly salary",
+    "sources": [
+      "Income / Salary Proof",
+      "Bank Statement"
+    ],
+    "tolerance_inr": 1000
+  },
+  "required_documents": [
+    "KYC / Identity",
+    "Loan Application",
+    "Income / Salary Proof",
+    "Bank Statement",
+    "Sanction Letter",
+    "Property / Collateral"
+  ]
+}

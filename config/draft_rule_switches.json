@@ -1,0 +1,7 @@
+{
+  "_note": "Draft rule switches. A draft rule is only applied when its switch is true. All are false until the final rule is confirmed.",
+  "switches": {
+    "spread_freeze_3y": false,
+    "reset_cap_3m": false
+  }
+}

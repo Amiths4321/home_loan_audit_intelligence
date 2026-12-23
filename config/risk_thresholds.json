@@ -1,0 +1,7 @@
+{
+  "_note": "Risk thresholds for the demo. Values are percentages. Source: supplied by the project owner in chat; not yet confirmed against the bank's written credit or audit policy.",
+  "max_obligation_ratio_pct": 50,
+  "income_discrepancy_pct": 70,
+  "_set_by": "project owner (demo)",
+  "_policy_reference": "pending"
+}

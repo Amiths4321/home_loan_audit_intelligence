@@ -1,0 +1,11 @@
+{
+  "_note": "Repo rate for benchmark comparisons. Enter ONLY a figure from an official, dated source. rate_pct and effective_date must both be set; otherwise repo-linked checks return VERIFY. No rule uses a default.",
+  "rate_pct": null,
+  "effective_date": null,
+  "source": null
+}
+{
+  "value": 6.00,
+  "effective_date": "2026-12-04",
+  "source": "RBI Monetary Policy Statement 2026-27, press release of 4 Dec 2026 (rbi.org.in)"
+}

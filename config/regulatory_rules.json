@@ -1,0 +1,715 @@
+{
+  "_note": "Regulatory rule registry. Every rule is VERIFY. A rule may confirm a violation only when status is ACTIVE, approved_by is set and last_verification_date is set (a reviewer checked the primary official source). last_verification_date is null for all rules: no reviewer has yet checked the official RBI text. source_text_examined records what was actually read. The July 2025 text was read from a user upload that carries a 'Withdrawn' watermark. PP-11 is a policy-consistency check, not a regulatory rule.",
+  "registry_version": "1",
+  "rules": [
+    {
+      "rule_id": "PP-01",
+      "name": "Applicability by sanction or renewal date",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 3(ii)",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "Applies to loans sanctioned or renewed on or after the effective date",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "sanction_date",
+        "renewal_date"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-02",
+      "name": "Lender scope",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 4",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "SMALL_FINANCE_BANK",
+        "REGIONAL_RURAL_BANK",
+        "LOCAL_AREA_BANK",
+        "CO_OP_TIER3_UCB",
+        "CO_OP_TIER4_UCB",
+        "STATE_CCB",
+        "CENTRAL_CCB",
+        "NBFC_BASE",
+        "NBFC_UL",
+        "NBFC_ML",
+        "AIFI",
+        "HFC"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "HFC is listed for scope review only; HFC applicability is unverified and is not enforceable",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "MEDIUM",
+      "evidence_requirements": [
+        "lender_type"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-04",
+      "name": "No charge on lender-initiated prepayment",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 8",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "None",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "prepayment_at_lender_instance",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-05",
+      "name": "Floating-rate, non-business loan to an individual: no prepayment charge",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 5(i); para 5(iv) for dual or special-rate loans",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "NON_BUSINESS; rate floating at the prepayment date (dual-rate loans: floating phase only)",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "rate_type",
+        "floating_at_prepayment",
+        "borrower_individual",
+        "business_purpose",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-06",
+      "name": "Business loans to individuals and MSEs: charge limits by lender type",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 5(ii)(a) and 5(ii)(b)",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "MSE"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "BUSINESS; sanctioned amount up to Rs 50 lakh for the limited lender group",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "business_purpose",
+        "lender_type",
+        "sanctioned_amount",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-07",
+      "name": "Charges must be disclosed in sanction letter and agreement",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 9",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "None",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "charge_disclosed_in_sanction_or_agreement",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-08",
+      "name": "No charge for a fee the lender waived earlier",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 10",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "None",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "MEDIUM",
+      "evidence_requirements": [
+        "charge_waived_earlier_by_lender",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-09",
+      "name": "No minimum lock-in for the floating-rate benefit",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 5(iii)",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "NON_BUSINESS floating-rate loans covered by PP-05",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "evidence_requirements": [
+        "lock_in_months",
+        "prepayment_date",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-10",
+      "name": "Loans sanctioned before 1 January 2026: historical instructions",
+      "document_ref": "RBI/2025-26/64 para 11 (repeals 2012 to 2019 home-loan circulars and HFC para 85.7, NBFC para 45.7.4)",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 3(ii); para 11 (repeal)",
+      "publication_date": "2025-07-02",
+      "effective_date": null,
+      "supersession_date": "2026-01-01",
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "Sanction or renewal before 1 January 2026. Effective date of the earlier instructions is NOT verified; they are not in this registry.",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "MEDIUM",
+      "evidence_requirements": [
+        "sanction_date",
+        "charge_added_after_sanction",
+        "prepayment_charge"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "REGULATORY"
+    },
+    {
+      "rule_id": "PP-11",
+      "name": "Policy consistency: fixed-rate charge against the sanctioned percentage (not an RBI finding)",
+      "document_ref": "RBI/2025-26/64 (Pre-payment Charges on Loans) Directions, 2025",
+      "official_source_url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0",
+      "clause": "para 6 (charges follow the approved RE policy) and para 9 (disclosure)",
+      "publication_date": "2025-07-02",
+      "effective_date": "2026-01-01",
+      "supersession_date": null,
+      "lender_categories": [
+        "COMMERCIAL_BANK",
+        "CO_OPERATIVE_BANK",
+        "NBFC",
+        "AIFI"
+      ],
+      "borrower_categories": [
+        "ALL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "purpose_conditions": "Rate fixed at the prepayment date, or other cases under para 6",
+      "status": "VERIFY",
+      "version": "1.0",
+      "severity": "MEDIUM",
+      "evidence_requirements": [
+        "sanctioned_charge_pct",
+        "charged_pct"
+      ],
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Uploaded copy of RBI/2025-26/64 (4 pages, 'Withdrawn' watermark); not checked against the official RBI site by a reviewer",
+      "kind": "POLICY_CONSISTENCY"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "RR-01",
+      "name": "Floating-rate reset linked to an external benchmark",
+      "status": "VERIFY",
+      "severity": "HIGH",
+      "purpose_conditions": "DRAFT: 2026 directions; benchmark rules not yet verified",
+      "clause": "RR-01"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "RR-02",
+      "name": "EMI recalculated after each reset",
+      "status": "VERIFY",
+      "severity": "HIGH",
+      "purpose_conditions": "Calculation rule; source not verified",
+      "clause": "RR-02"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "RR-03",
+      "name": "Rate increase without borrower notice",
+      "status": "VERIFY",
+      "severity": "HIGH",
+      "purpose_conditions": "Notice requirement not verified",
+      "clause": "RR-03"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "RR-04",
+      "name": "Tenor extension at reset without notice",
+      "status": "VERIFY",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Notice requirement not verified",
+      "clause": "RR-04"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "RR-05",
+      "name": "Repo rate configured and not stale at reset",
+      "status": "VERIFY",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Repo rate value and date are configuration; not verified",
+      "clause": "RR-05"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-08-12",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "DR-01",
+      "name": "DRAFT three-year spread freeze (non-CRP components)",
+      "status": "DRAFT",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Draft text dated 12 Aug 2026; OBSERVATION only; switch off by default",
+      "clause": "DR-01"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-08-12",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "DR-02",
+      "name": "DRAFT three-month reset cap",
+      "status": "DRAFT",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Draft text dated 12 Aug 2026; OBSERVATION only; switch off by default",
+      "clause": "DR-02"
+    },
+    {
+      "document_ref": "RBI draft Interest Rates on Loans and Advances Directions, 2026 (draft); RBI/2025-26/64 for prepayment; other references per row",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "SL-01",
+      "name": "Spread-lock 2025 status: sources conflict",
+      "status": "VERIFY",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Both readings shown; neither chosen",
+      "clause": "SL-01"
+    },
+    {
+      "document_ref": "Credit reporting (RBI requirement; source not yet identified)",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "CR-01",
+      "name": "Credit report date and staleness",
+      "status": "VERIFY",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Stale evidence is not a reporting breach",
+      "clause": "CR-01"
+    },
+    {
+      "document_ref": "Credit reporting (RBI requirement; source not yet identified)",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "CR-02",
+      "name": "Score date used in audit recorded",
+      "status": "VERIFY",
+      "severity": "LOW",
+      "purpose_conditions": "Evidence requirement",
+      "clause": "CR-02"
+    },
+    {
+      "document_ref": "Credit reporting (RBI requirement; source not yet identified)",
+      "official_source_url": "https://rbi.org.in/",
+      "publication_date": "2026-12-23",
+      "effective_date": null,
+      "supersession_date": null,
+      "lender_categories": [
+        "ALL"
+      ],
+      "borrower_categories": [
+        "INDIVIDUAL",
+        "NON_INDIVIDUAL"
+      ],
+      "loan_types": [
+        "HOME"
+      ],
+      "version": "1.0-draft",
+      "last_verification_date": null,
+      "approved_by": null,
+      "approved_on": null,
+      "source_text_examined": "Not yet checked against the official text by a reviewer; the brief and secondary sources only.",
+      "kind": "REGULATORY",
+      "evidence_requirements": [
+        "see rule"
+      ],
+      "rule_id": "CR-03",
+      "name": "Weekly credit reporting from 1 July 2026",
+      "status": "VERIFY",
+      "severity": "MEDIUM",
+      "purpose_conditions": "Effective date and scope not verified",
+      "clause": "CR-03"
+    }
+  ]
+}
