@@ -58,3 +58,14 @@ docs/**/*.csv
 Repo_Developer/db_backups/
 Repo_Developer/logs/
 Repo_Developer/_to_delete/
+docs/demo/
+data/demo_users.json
+heronidp_case_files/HDR-TEST-1/
+loan_documents/
+*.bak
+pytest_failures.txt
+misc.txt
+HeronIDP_Current_Source.zip
+regulatory_library/
+regulatory_metadata/
+heronidp_case_files/
